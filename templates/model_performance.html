@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Model Performance - BrainScan AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 min-h-screen flex flex-col">
+    <nav class="bg-white shadow-sm border-b border-slate-200 py-4 px-6 flex justify-between items-center">
+        <div class="flex items-center space-x-3">
+            <a href="/" class="text-2xl font-bold text-indigo-600">BrainScan-AI</a>
+            <span class="bg-indigo-50 text-indigo-700 text-xs font-semibold px-2.5 py-1 rounded-full">Model Performance</span>
+        </div>
+        <a href="javascript:history.back()" class="text-sm font-medium text-indigo-600 hover:underline">&larr; Back</a>
+    </nav>
+
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-8">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
+            <h1 class="text-2xl font-bold text-slate-900 mb-1">Deep Learning Model Comparison</h1>
+            <p class="text-sm text-slate-500 mb-6">Classes: {{ class_names | join(', ') }}</p>
+
+            {% if metrics %}
+                <div class="overflow-x-auto mb-10">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead>
+                            <tr class="border-b border-slate-200 text-slate-500 bg-slate-50">
+                                <th class="p-3">Architecture</th>
+                                <th class="p-3">Accuracy</th>
+                                <th class="p-3">Precision</th>
+                                <th class="p-3">Recall</th>
+                                <th class="p-3">F1-Score</th>
+                                <th class="p-3">Size</th>
+                                <th class="p-3">Inference</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for name, data in metrics.items() %}
+                                <tr class="border-b border-slate-100 hover:bg-slate-50">
+                                    <td class="p-3 font-bold text-slate-900 uppercase">{{ name }}</td>
+                                    <td class="p-3 font-semibold text-indigo-600">{{ "%.2f"|format(data.accuracy * 100) }}%</td>
+                                    <td class="p-3">{{ "%.4f"|format(data.precision) }}</td>
+                                    <td class="p-3">{{ "%.4f"|format(data.recall) }}</td>
+                                    <td class="p-3 font-medium">{{ "%.4f"|format(data.f1_score) }}</td>
+                                    <td class="p-3">{{ "%.2f"|format(data.model_size_mb) }} MB</td>
+                                    <td class="p-3">{{ "%.2f"|format(data.inference_time_sec) }}s</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="space-y-10">
+                    {% for name, data in metrics.items() %}
+                        <section class="border border-slate-200 rounded-2xl p-6 bg-slate-50/40">
+                            <h2 class="text-xl font-bold text-slate-900 uppercase mb-4">{{ name }} Charts</h2>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                {% if data.curves_path %}
+                                    <div class="bg-white border border-slate-200 rounded-xl p-4">
+                                        <p class="text-sm font-bold text-slate-800 mb-2">Loss & Accuracy Curves</p>
+                                        <img src="/{{ data.curves_path }}" alt="{{ name }} curves" class="w-full rounded-lg object-contain">
+                                    </div>
+                                {% endif %}
+                                {% if data.confusion_matrix_path %}
+                                    <div class="bg-white border border-slate-200 rounded-xl p-4">
+                                        <p class="text-sm font-bold text-slate-800 mb-2">Confusion Matrix</p>
+                                        <img src="/{{ data.confusion_matrix_path }}" alt="{{ name }} confusion matrix" class="w-full max-h-72 mx-auto rounded-lg object-contain">
+                                    </div>
+                                {% endif %}
+                                {% if data.per_class_prf_path %}
+                                    <div class="bg-white border border-slate-200 rounded-xl p-4">
+                                        <p class="text-sm font-bold text-slate-800 mb-2">Per-Class Precision / Recall / F1</p>
+                                        <img src="/{{ data.per_class_prf_path }}" alt="{{ name }} per-class metrics" class="w-full rounded-lg object-contain">
+                                    </div>
+                                {% endif %}
+                                {% if data.roc_curve_path %}
+                                    <div class="bg-white border border-slate-200 rounded-xl p-4">
+                                        <p class="text-sm font-bold text-slate-800 mb-2">Multi-Class ROC Curve</p>
+                                        <img src="/{{ data.roc_curve_path }}" alt="{{ name }} ROC" class="w-full rounded-lg object-contain">
+                                    </div>
+                                {% endif %}
+                                {% if data.class_prob_bar_path %}
+                                    <div class="bg-white border border-slate-200 rounded-xl p-4">
+                                        <p class="text-sm font-bold text-slate-800 mb-2">Mean Class Probability</p>
+                                        <img src="/{{ data.class_prob_bar_path }}" alt="{{ name }} probabilities" class="w-full rounded-lg object-contain">
+                                    </div>
+                                {% endif %}
+                                {% if data.slice_profile_path %}
+                                    <div class="bg-white border border-slate-200 rounded-xl p-4">
+                                        <p class="text-sm font-bold text-slate-800 mb-2">Scan Intensity Profile</p>
+                                        <img src="/{{ data.slice_profile_path }}" alt="{{ name }} intensity profile" class="w-full rounded-lg object-contain">
+                                    </div>
+                                {% endif %}
+                            </div>
+                            {% if data.sample_grid_path %}
+                                <div class="bg-white border border-slate-200 rounded-xl p-4 mt-6">
+                                    <p class="text-sm font-bold text-slate-800 mb-2">Correct vs. Misclassified Samples</p>
+                                    <img src="/{{ data.sample_grid_path }}" alt="{{ name }} sample grid" class="w-full rounded-lg object-contain">
+                                </div>
+                            {% endif %}
+                        </section>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="text-center py-12 text-slate-500">
+                    <p>No evaluation metrics found yet.</p>
+                    <p class="text-sm mt-1">Run <code class="bg-slate-100 px-2 py-0.5 rounded">python evaluate_model.py</code> to generate results.</p>
+                </div>
+            {% endif %}
+        </div>
+    </main>
+</body>
+</html>

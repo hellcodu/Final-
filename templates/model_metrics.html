@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>BrainScan-AI | Model Performance Analytics</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+    <div class="container mx-auto px-6 py-10">
+        <div class="flex justify-between items-center mb-8">
+            <h1 class="text-3xl font-bold text-blue-900">Neural Network Performance Analytics</h1>
+            <a href="/dashboard" class="bg-blue-600 text-white px-4 py-2 rounded shadow hover:bg-blue-700">Back to Dashboard</a>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Training History Curves -->
+            <div class="bg-white p-6 rounded-lg shadow border border-gray-200 md:col-span-2">
+                <h2 class="text-xl font-semibold text-blue-800 mb-4">Training & Validation History (Accuracy & Loss)</h2>
+                <div class="flex justify-center">
+                    <img src="data:image/png;base64,{{ history_img }}" alt="Training History Curves" class="max-w-full h-auto rounded">
+                </div>
+            </div>
+            
+            <!-- Confusion Matrix -->
+            <div class="bg-white p-6 rounded-lg shadow border border-gray-200">
+                <h2 class="text-xl font-semibold text-blue-800 mb-4">Normalized Confusion Matrix</h2>
+                <div class="flex justify-center">
+                    <img src="data:image/png;base64,{{ cm_img }}" alt="Confusion Matrix" class="max-w-full h-auto rounded">
+                </div>
+            </div>
+            
+            <!-- ROC-AUC Curves -->
+            <div class="bg-white p-6 rounded-lg shadow border border-gray-200">
+                <h2 class="text-xl font-semibold text-blue-800 mb-4">Multi-Class ROC-AUC Curves</h2>
+                <div class="flex justify-center">
+                    <img src="data:image/png;base64,{{ roc_img }}" alt="ROC AUC Curves" class="max-w-full h-auto rounded">
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

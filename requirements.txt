@@ -1,0 +1,14 @@
+Flask
+Flask-SQLAlchemy
+Flask-Migrate
+Werkzeug
+tensorflow
+scikit-learn
+keras
+opencv-python
+Pillow
+numpy
+matplotlib
+reportlab
+gunicorn
+python-dotenv
